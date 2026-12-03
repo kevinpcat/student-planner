@@ -28,5 +28,7 @@ class Dates
         int getDDay();
         int getDMonth();
         int getDYear();
+
+        friend ostream& operator << (ostream& ostr,const Dates& d);
         
 };

@@ -93,3 +93,7 @@ void Dates::printd(){
     cout << "It is due on the " << day << "/" << month << "/" << year << "." << endl;
 }
 
+ostream &operator<<(ostream &ostr, const Dates &d)
+{
+    // TODO: insert return statement here
+}
