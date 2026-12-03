@@ -17,16 +17,16 @@ public:
     void setMark(double mark);
     void logHours(double hours);
 
+    // Setters
+    double set_RemainingHours();
 
-    
-    
+
+
     // Getters
-
     double get_RemainingHours();
     int get_Daysleft(Dates today);
     int get_Hours_per_day_needed(Dates today);
     int get_Priority_score(Dates today);
-    
     double get_contribution();
     string get_Name();
     double get_Weight();
