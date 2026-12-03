@@ -90,6 +90,6 @@ void Dates::print(){
 
 void Dates::printd(){
 
-    cout << "It is due on the " << day << "/" << month << "/" << year << "." << endl;
+    cout << "It isdue on the " << day << "/" << month << "/" << year << "." << endl;
 }
 
