@@ -13,16 +13,14 @@ class StudyPlanner
     int count, capacity;
     Dates today; // date is a user-defined class type
     double hours_PerDay_Available;
-    
     void grow(); // function
 
-    
     public:
 
     StudyPlanner();//constructor
     ~StudyPlanner();//destructor
-    bool add_Module(Module*);
-    bool Remove_Module(string Code);
+    bool add_Module(Module*); // add diferent modules to the planner
+    bool Remove_Module(string Code); // removes them
     Module* find_Module(string Code);
 
     bool is_Overloaded();
