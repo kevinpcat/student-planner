@@ -13,6 +13,7 @@ private:
     double hoursDone;
 
 public:
+    Assessment();
     Assessment(string name, double weight, double estimatedHours, Dates deadline);
     void setMark(double mark);
     void logHours(double hours);
