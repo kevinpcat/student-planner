@@ -1,6 +1,8 @@
 using namespace std;
 #include <string>
 #include "Dates.h"
+#ifndef ASSESSMENT_H
+#define ASSESSMENT_H
 
 class Assessment 
 {
@@ -37,3 +39,5 @@ public:
     double get_estimatedHours();
     double get_hoursDone();
 };
+
+#endif

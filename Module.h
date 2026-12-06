@@ -1,6 +1,8 @@
 using namespace std;
 #include <string>
 #include "Assessment.h"
+#ifndef MODULE_H
+#define MODULE_H
 
 class Module
 {
@@ -31,3 +33,5 @@ class Module
         double get_currentGrade();
         Assessment* get_assessmentsAt(int i);
 };
+
+#endif

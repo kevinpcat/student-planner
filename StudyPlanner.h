@@ -3,6 +3,8 @@ using namespace std;
 #include "Dates.h"
 #include "Module.h"
 #include "Assessment.h"
+#ifndef STUDYPLANNER_H
+#define STUDYPLANNER_H
 
 class StudyPlanner
 {
@@ -35,4 +37,5 @@ class StudyPlanner
     double get_totalworkload();
     double get_over_all_Average();
 };
+#endif
 

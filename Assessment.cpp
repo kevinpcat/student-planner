@@ -1,11 +1,25 @@
 #include "Assessment.h"
 
-Assessment::Assessment(string name, double weight, double estimatedHours, Dates deadline)
+Assessment::Assessment()
 {
+    name = "N/s";
+    weight = 0.0;
+    estimatedHours = 0.0;
+    mark = 0.0;
+    
+}
+
+Assessment::Assessment(string n, double w, double est_hour, Dates deadline)
+{
+    name = n;
+    weight = w;
+    estimatedHours = est_hour;
+    mark = 0.0;
 }
 
 void Assessment::setMark(double mark)
 {
+    
 }
 
 void Assessment::logHours(double hours)
