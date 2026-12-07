@@ -11,17 +11,53 @@ Dates::Dates(){
 
 Dates::Dates(int d, int m, int y, int dday, int dmonth, int dyear)
 {
-    day = d;
-    month = m;
-    year = y;
-    due_day = dday;
-    due_month = dmonth;
-    due_year = dyear;
+   /* set_Day(d);
+    set_Month(m);
+    set_Year(y);
+    set_Due_Day(dday);
+    set_Due_Month(dmonth);
+    set_Due_Year(dyear);*/
+    set_date(d, m, y);
+    set_due_date(dday, dmonth, dyear);
 }
 
 //setters
-bool Dates::set_Day(int a_day){
-    if (a_day < 1 || a_day > 31){
+
+
+bool Dates::set_date(int d, int m, int y)
+{
+    if (is_valid_date(d, m, y)) {
+        day = d;
+        month = m;
+        year = y;
+        return true;
+    }
+    else {
+        cerr << "INVALID ENTRY: Please enter a valid date." << endl;
+        return false;
+    }
+    
+}
+
+bool Dates::set_due_date(int dday, int dmonth, int dyear)
+{
+    if (is_valid_date(dday, dmonth, dyear)) {
+        due_day = dday;
+        due_month = dmonth;
+        due_year = dyear;
+        return true;
+    }
+    else {
+        cerr << "INVALID ENTRY: Please enter a valid due date." << endl;
+        return false;
+    }
+    
+}
+
+
+
+/*bool Dates::set_Day(int a_day){
+    if ((a_day < 1 || a_day > 31)){
         cerr << "INVALID ENTRY: Please enter a valid day." << endl;
         return false;
     }   
@@ -89,7 +125,7 @@ bool Dates::set_Due_Month(int a_dmonth){
     return true;
     }
 }
-
+*/
 
 
 // Getters
@@ -122,9 +158,7 @@ int Dates::getDue_Year(){
 }
 
 
-void Dates::printcurrentdate(){
-    cout << "It is the " << day << "/" << month << "/" << year << "." << endl;
-}
+
 
 /*void Dates::printduedate(){
 
@@ -133,17 +167,20 @@ void Dates::printcurrentdate(){
 */
 
 
-bool Dates::is_leapyear(int year)
-{
-    if (year % 4 == 0 || year % 400 == 0 && year % 100 !=0) {
-        return true;
+//functions to check if the date entered is valid or not
 
+
+bool Dates::is_valid_date(int day, int month, int year)
+{
+    if (year < 1 || month < 1 || month > 12 || day < 1 || day > days_in_month(month, year)) {
+        cerr << "INVALID ENTRY: Please enter a valid date." << endl;
+        return false;
     }
-    else{
-        cout << "This is not a leap year." << endl;
-    return false;
-    }
+    return true;
 }
+
+
+
 
 int Dates::days_in_month(int month, int year)
 {
@@ -154,8 +191,26 @@ int Dates::days_in_month(int month, int year)
     else {
         return month_days[month - 1];
     }
-    return 0;
+    //return 0;
 }
+
+
+bool Dates::is_leapyear(int year)
+{
+    if ((year % 4 == 0 && year % 100 !=0)|| year % 400 == 0) {
+        return true;
+
+    }
+    else{
+        cout << "This is not a leap year." << endl;
+    return false;
+    }
+}
+
+
+
+
+
 
 int Dates::day_remaining(int day, int month, int year, int dday, int dmonth, int dyear)
 {
@@ -166,9 +221,15 @@ int Dates::day_remaining(int day, int month, int year, int dday, int dmonth, int
     return day_remaining + (month_remaining * 30) + (year_remaining * 365);
 }
 
+
+
 ostream &operator<<(ostream &os, const Dates &date)
 {
     os << date.day << "/" << date.month << "/" << date.year;
     return os;
     // TODO: insert return statement here
+}
+
+void Dates::printcurrentdate(){
+    cout << "It is the " << day << "/" << month << "/" << year << "." << endl;
 }
