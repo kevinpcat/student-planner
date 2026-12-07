@@ -34,7 +34,7 @@ public:
     //double get_RemainingHours();
     int get_Daysleft();
     int get_Hours_per_day_needed();
-    int get_Priority_score(Dates today);
+    int get_Priority_score();
     double get_remaining_hours();
     string get_Name();
     string get_type();

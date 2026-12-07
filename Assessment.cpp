@@ -67,11 +67,19 @@ int Assessment::get_Hours_per_day_needed()
 
 }
 
-int Assessment::get_Priority_score(Dates today)
+int Assessment::get_Priority_score()
 {
-    return 0;
-}
+    int days_left = get_Daysleft();
+    if (days_left <= 0){
+        return 0;
+    }
+    else 
+    {
+        weight = ((weight)*(get_remaining_hours()))/days_left;
+        return weight;
+    }
 
+}
 string Assessment::get_Name()
 {
     return assessment_name;
