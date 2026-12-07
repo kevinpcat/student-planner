@@ -2,48 +2,69 @@
 
 Assessment::Assessment()
 {
-    name = "N/s";
+    assessment_name = "N/A";
+    assessment_type = "N/A";
     weight = 0.0;
-    estimatedHours = 0.0;
+    estimated_hours = 0;
+    completed_hours = 0;
     mark = 0.0;
+    completed = false;
     
 }
 
-Assessment::Assessment(string n, double w, double est_hour, Dates deadline)
+Assessment::Assessment(string n,string t, double w, double est_hour, Dates deadline)
 {
-    name = n;
+    assessment_name = n;
+    assessment_type = t;
     weight = w;
-    estimatedHours = est_hour;
+    estimated_hours = est_hour;
+    completed_hours = 0;
+    completed = false;
     mark = 0.0;
+    dueDate = deadline;
 }
 
-void Assessment::setMark(double mark)
+void Assessment::setMark(double assessment_mark)
 {
-    
+    mark = assessment_mark;
 }
 
 void Assessment::logHours(double hours)
 {
+    if (hours > 0){
+        completed_hours = completed_hours + hours;
+    }
+    else{
+        cerr << "Invalid study hours." << endl;
+    }
 }
 
-double Assessment::set_RemainingHours()
+
+double Assessment::get_remaining_hours()
 {
-    return 0.0;
+    double remaining = estimated_hours - completed_hours;
+    if (remaining < 0){
+        return 0;
+    }
+    return remaining;
 }
 
-double Assessment::get_RemainingHours()
+int Assessment::get_Daysleft()
 {
-    return 0.0;
+    return dueDate.day_remaining();
 }
 
-int Assessment::get_Daysleft(Dates today)
+int Assessment::get_Hours_per_day_needed()
 {
-    return 0;
-}
+    int days_left = get_Daysleft();
+    if (days_left <= 0){
+        return 0;
+    }
+    else
+    {
+        return get_remaining_hours();
+    }
 
-int Assessment::get_Hours_per_day_needed(Dates today)
-{
-    return 0;
 }
 
 int Assessment::get_Priority_score(Dates today)
@@ -51,29 +72,28 @@ int Assessment::get_Priority_score(Dates today)
     return 0;
 }
 
-double Assessment::get_contribution()
-{
-    return 0.0;
-}
-
 string Assessment::get_Name()
 {
-    return string();
+    return assessment_name;
+}
+
+string Assessment::get_type(){
+    return assessment_type;
 }
 
 double Assessment::get_Weight()
 {
-    return 0.0;
+    return weight;
 }
 
 double Assessment::get_Mark()
 {
-    return 0.0;
+    return mark;
 }
 
-double Assessment::get_completed()
+bool Assessment::get_completed()
 {
-    return 0.0;
+    return completed;
 }
 
 Dates Assessment::get_deadline()
@@ -83,10 +103,10 @@ Dates Assessment::get_deadline()
 
 double Assessment::get_estimatedHours()
 {
-    return 0.0;
+    return estimated_hours;
 }
 
 double Assessment::get_hoursDone()
 {
-    return 0.0;
+    return completed_hours;
 }
