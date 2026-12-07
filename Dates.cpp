@@ -195,7 +195,6 @@ int Dates::days_in_month(int month, int year)
 }
 
 
-<<<<<<< Updated upstream
 bool Dates::is_leapyear(int year)
 {
     if ((year % 4 == 0 && year % 100 !=0)|| year % 400 == 0) {
@@ -213,10 +212,7 @@ bool Dates::is_leapyear(int year)
 
 
 
-int Dates::day_remaining(int day, int month, int year, int dday, int dmonth, int dyear)
-=======
 int Dates::day_remaining()
->>>>>>> Stashed changes
 {
     int day, month, year, dday, dmonth, dyear;
     int day_remaining, month_remaining, year_remaining;

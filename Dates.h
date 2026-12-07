@@ -17,16 +17,11 @@ class Dates
         friend ostream& operator<<(ostream& os, const Dates& date);
         bool is_leapyear(int year);// for febuary month
         int days_in_month(int month, int year); // for months with 30 and 31 days
-<<<<<<< Updated upstream
-        int day_remaining(int day, int month, int year, int dday, int dmonth, int dyear); // to calculate the days remaining for the deadline
+        int day_remaining(); // to calculate the days remaining for the deadline
         bool is_valid_date(int day, int month, int year); // to check if the date entered is valid or not
        
        
        
-=======
-        int day_remaining(); // to calculate the days remaining for the deadline
-        
->>>>>>> Stashed changes
         // Setters
        bool set_date(int d, int m, int y);
        bool set_due_date(int dday, int dmonth, int dyear);
