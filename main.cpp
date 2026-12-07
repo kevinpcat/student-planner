@@ -1,27 +1,32 @@
 #include <chrono>
 #include <iostream>
 #include <string>
-#include "Dates.cpp"
+#include "Dates.h"
 using namespace std;
+
+
 
 int main(){
  
     Dates assessment;
+    int day, month, year;
 
-    assessment.set_date(7, 12, 2026);
-
-    assessment.set_due_date(31, 2, 2026);
-
-    assessment.set_due_date(20, 12, 2026);
-
-    cout << "Current date: " << assessment << endl;
-
-    cout << "Due date: "
-         << assessment.getDue_Day() << "/"
-         << assessment.getDue_Month() << "/"
-         << assessment.getDue_Year() << endl;
+    cout << "Enter the due date: ";
+    cin >> day;
+    cout << "Enter the due month: ";
+    cin >> month;
+    cout << "Enter the due year: ";
+    cin >> year;
+   
+    
 
 
+    if(assessment.set_due_date(day, month, year)){
+        cout << "Due date: "<< assessment.getDue_Day() << "/"
+             << assessment.getDue_Month() << "/"
+             << assessment.getDue_Year() << endl;
 
+        cout << "Days remaining for the deadline: " << assessment.day_remaining() << endl;
+    }
     return 0;
 }

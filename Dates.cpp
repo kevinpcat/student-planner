@@ -147,17 +147,20 @@ else {
     return 365;}
 }
 
-/*bool Dates::prevent_invalid_due_date()
+
+
+
+
+bool Dates::has_valid_due_date() // to check if the due date is valid or not
 {
-    if (!is_valid_date(due_day, due_month, due_year)) {
-        cerr << "INVALID ENTRY: Please enter a valid due date." << endl;
+    if (is_valid_date(day, month, year) && is_valid_date(due_day, due_month, due_year)) {
         return true;
     }
     else {
         return false;
     }
 }
-*/
+
 
 // calculating the days remaining for the deadline
 int Dates::day_remaining() // to calculate the days remaining for the deadline
@@ -194,6 +197,7 @@ int Dates::total_days(int d, int m, int y) // to calculate the total days betwee
 ostream &operator<<(ostream &os, const Dates &date)
 {
     os << date.day << "/" << date.month << "/" << date.year;
+    os << date.due_day << "/" << date.due_month << "/" << date.due_year;
     return os;
     // TODO: insert return statement here
 }
