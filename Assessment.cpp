@@ -1,78 +1,58 @@
 #include "Assessment.h"
-
-Assessment::Assessment(string name, double weight, double estimatedHours, Dates deadline)
-{
+// Constructor
+Assessment::Assessment(const string& n, AssessmentType t, const string& d, double w, const Dates& dd, double eh){
+    name = n;
+    type = t;
+    description = d;
+    weight = w;
+    deadline = dd;
+    estimated_hours = eh;
 }
 
-void Assessment::setMark(double mark)
+bool Assessment::set_mark(double m)
 {
+    mark = m;
+    return true;
 }
 
-void Assessment::logHours(double hours)
+bool Assessment::log_hours(double logged_hours)
 {
+    return false;
+}
+void Assessment::submit()
+{
+    submitted = true;
 }
 
-double Assessment::set_RemainingHours()
+double Assessment::remaining_hours() const
 {
-    return 0.0;
+    int remaining_hours = estimated_hours - hours_done;
+    return remaining_hours;
 }
 
-double Assessment::get_RemainingHours()
+double Assessment::contribution() const
 {
-    return 0.0;
+    if (mark < 0)
+    {
+        return 0;
+    }
+    double contribution = (mark * weight) / 100.0;
+    return contribution;
 }
 
-int Assessment::get_Daysleft(Dates today)
+
+int Assessment::remaining_days(const Dates &today)
 {
-    return 0;
+    return deadline.day_remaining();
 }
 
-int Assessment::get_Hours_per_day_needed(Dates today)
+double Assessment::priority(const Dates &today)
 {
-    return 0;
-}
+    int days = remaining_days(today);
 
-int Assessment::get_Priority_score(Dates today)
-{
-    return 0;
-}
+    if (days <= 0){
+        return remaining_hours() * weight; 
+    }
+    return ((remaining_hours()*weight)/days);
 
-double Assessment::get_contribution()
-{
-    return 0.0;
-}
-
-string Assessment::get_Name()
-{
-    return string();
-}
-
-double Assessment::get_Weight()
-{
-    return 0.0;
-}
-
-double Assessment::get_Mark()
-{
-    return 0.0;
-}
-
-double Assessment::get_completed()
-{
-    return 0.0;
-}
-
-Dates Assessment::get_deadline()
-{
-    return Dates();
-}
-
-double Assessment::get_estimatedHours()
-{
-    return 0.0;
-}
-
-double Assessment::get_hoursDone()
-{
-    return 0.0;
 }
