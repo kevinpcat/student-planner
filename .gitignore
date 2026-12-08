@@ -1,7 +1,6 @@
 # Build directories and local executables
 /build/
 /cmake-build-*/
-/StudyPlanner
 /a.out
 *.exe
 
