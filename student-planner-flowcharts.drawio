@@ -1,0 +1,440 @@
+<mxfile host="Electron" compressed="false" pages="4">
+  <diagram id="startup" name="1 Start and select a profile">
+    <mxGraphModel dx="1324" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=27;fontStyle=1;" value="1&amp;nbsp; Start and select a profile" vertex="1">
+          <mxGeometry height="42" width="1256" x="32" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=15;" value="main.cpp starts the app. FileManager creates or loads a profile before the active menu opens." vertex="1">
+          <mxGeometry height="26" width="1256" x="32" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Start student planner" vertex="1">
+          <mxGeometry height="44" width="180" x="570" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Startup menu&lt;br/&gt;1 Create · 2 Load · 0 Exit" vertex="1">
+          <mxGeometry height="66" width="276" x="522" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="choice" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Which option?" vertex="1">
+          <mxGeometry height="96" width="198" x="561" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="create" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Read ID, name, course&lt;br/&gt;and daily study hours" vertex="1">
+          <mxGeometry height="80" width="270" x="85" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="list" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="List saved IDs. If any,&lt;br/&gt;ask which ID to load" vertex="1">
+          <mxGeometry height="80" width="270" x="965" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="exit" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Exit (code 0)" vertex="1">
+          <mxGeometry height="48" width="174" x="573" y="431" as="geometry" />
+        </mxCell>
+        <mxCell id="new" parent="1" style="shape=process;size=0.075;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Normalize ID to uppercase.&lt;br/&gt;Create profile CSV unless ID exists" vertex="1">
+          <mxGeometry height="80" width="280" x="80" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="load" parent="1" style="shape=process;size=0.075;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Normalize ID to uppercase.&lt;br/&gt;Load and validate profile CSV" vertex="1">
+          <mxGeometry height="80" width="280" x="960" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="noids" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show listing error or&lt;br/&gt;“No saved profiles”" vertex="1">
+          <mxGeometry height="64" width="240" x="980" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Profile ready?" vertex="1">
+          <mxGeometry height="104" width="216" x="552" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="error" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show profile error" vertex="1">
+          <mxGeometry height="78" width="280" x="80" y="679" as="geometry" />
+        </mxCell>
+        <mxCell id="active" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Active menu → page 2" vertex="1">
+          <mxGeometry height="56" width="250" x="535" y="727" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="start" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="menu" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="menu" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="choice" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="create" value="1 Create">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="list" value="2 Load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="exit" value="0 / input ends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="create" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="new" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="list" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="load" value="ID entered">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="load" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="ok" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="470" />
+              <mxPoint x="900" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="new" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ok" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="470" />
+              <mxPoint x="420" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="ok" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.25;exitY=0.75;entryX=0.5;entryY=0;" target="error" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="606" y="650" />
+              <mxPoint x="220" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="ok" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="active" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="error" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="menu" value="Try again">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="38" y="718" />
+              <mxPoint x="38" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="list" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="noids" value="None / error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="noids" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="menu" value="Try again">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="menu" name="2 Work in the active menu">
+    <mxGraphModel dx="1417" dy="963" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=27;fontStyle=1;" value="2 Work in the active menu" vertex="1">
+          <mxGeometry height="42" width="1376" x="32" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=15;" value="The active student starts with no unsaved changes. Successful edits change memory; they do not immediately write a CSV." vertex="1">
+          <mxGeometry height="26" width="1376" x="32" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="active" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Active profile from page 1" vertex="1">
+          <mxGeometry height="48" width="270" x="585" y="93" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Display menu and read choice" vertex="1">
+          <mxGeometry height="60" width="294" x="573" y="171" as="geometry" />
+        </mxCell>
+        <mxCell id="choice" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Which action?" vertex="1">
+          <mxGeometry height="94" width="180" x="630" y="257" as="geometry" />
+        </mxCell>
+        <mxCell id="edits" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="1 Add module · 3 Add assessment&lt;br/&gt;4 Log hours · 5 Submit · 6 Record mark" vertex="1">
+          <mxGeometry height="87" width="360" x="75" y="380.5" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Save / exit → page 3" vertex="1">
+          <mxGeometry height="60" width="272" x="584" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Views and exports → page 4" vertex="1">
+          <mxGeometry height="60" width="288" x="1031" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="edit" parent="1" style="shape=process;size=0.075;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Choose module / assessment when needed.&lt;br/&gt;Validate input; apply edit if accepted" vertex="1">
+          <mxGeometry height="84" width="350" x="80" y="504" as="geometry" />
+        </mxCell>
+        <mxCell id="changed" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Edit succeeded?" vertex="1">
+          <mxGeometry height="90" width="193" x="158.5" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="dirty" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Mark profile unsaved" vertex="1">
+          <mxGeometry height="54" width="182" x="404" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="again" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Return to active menu" vertex="1">
+          <mxGeometry height="54" width="240" x="135" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="active" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="menu" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="menu" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="choice" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="edits" value="1, 3–6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="save" value="0, 8 or input ends">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="choice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="reports" value="2, 7, 9 or 10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="edits" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="edit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="edit" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="changed" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="changed" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="dirty" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="changed" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="again" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="dirty" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="again" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="767" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="save" name="3  Save, exit and end of input">
+    <mxGraphModel dx="1437" dy="977" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=27;fontStyle=1;" value="3&amp;nbsp; Save, exit and end of input" vertex="1">
+          <mxGeometry height="42" width="1386" x="32" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=15;" value="A failed save keeps the previous profile file and leaves the unsaved-changes flag unchanged." vertex="1">
+          <mxGeometry height="26" width="1386" x="32" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="0 Save and exit / 8 Save" vertex="1">
+          <mxGeometry height="54" width="280" x="165" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="eof" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Input ends (EOF)" vertex="1">
+          <mxGeometry height="54" width="254" x="943" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="write" parent="1" style="shape=process;size=0.075;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="FileManager writes profile rows&lt;br/&gt;to a temporary file" vertex="1">
+          <mxGeometry height="76" width="350" x="130" y="193" as="geometry" />
+        </mxCell>
+        <mxCell id="replace" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="If writing succeeds, replace the&lt;br/&gt;profile CSV with the completed file" vertex="1">
+          <mxGeometry height="76" width="350" x="130" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="disk" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Saved profiles&lt;br/&gt;data/students/&amp;lt;ID&amp;gt;.csv" vertex="1">
+          <mxGeometry height="78" width="230" x="543" y="303" as="geometry" />
+        </mxCell>
+        <mxCell id="success" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Save successful?" vertex="1">
+          <mxGeometry height="94" width="198" x="206" y="411" as="geometry" />
+        </mxCell>
+        <mxCell id="failure" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show save error" vertex="1">
+          <mxGeometry height="58" width="230" x="540" y="429" as="geometry" />
+        </mxCell>
+        <mxCell id="clean" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Clear unsaved-changes flag" vertex="1">
+          <mxGeometry height="53" width="254" x="178" y="544.5" as="geometry" />
+        </mxCell>
+        <mxCell id="which" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Was it option 0?" vertex="1">
+          <mxGeometry height="88" width="190" x="210" y="631" as="geometry" />
+        </mxCell>
+        <mxCell id="back" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Return to active menu" vertex="1">
+          <mxGeometry height="50" width="228" x="541" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="exit" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Exit (code 0)" vertex="1">
+          <mxGeometry height="48" width="175" x="217.5" y="751" as="geometry" />
+        </mxCell>
+        <mxCell id="dirty" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Unsaved changes?" vertex="1">
+          <mxGeometry height="96" width="202" x="969" y="183" as="geometry" />
+        </mxCell>
+        <mxCell id="warn" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Print “Input ended with&lt;br/&gt;unsaved changes”" vertex="1">
+          <mxGeometry height="70" width="254" x="853" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="cleanexit" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Exit (code 0)" vertex="1">
+          <mxGeometry height="48" width="180" x="1207" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="dirtyexit" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Exit (code 1)" vertex="1">
+          <mxGeometry height="48" width="180" x="890" y="456" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="start" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="write" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="write" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="replace" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="replace" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="disk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="replace" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="success" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="success" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="failure" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="failure" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="back" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="success" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clean" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="clean" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="which" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="which" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="back" value="No (8)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="which" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="exit" value="Yes (0)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="eof" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="dirty" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="dirty" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="warn" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="293" />
+              <mxPoint x="980" y="293" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="dirty" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="cleanexit" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1297" y="231" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="warn" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="dirtyexit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="reports" name="4  View and export planner data">
+    <mxGraphModel dx="1417" dy="963" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1430" pageHeight="790" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=27;fontStyle=1;" value="4&amp;nbsp; View and export planner data" vertex="1">
+          <mxGeometry height="42" width="1366" x="32" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" style="text;strokeColor=none;fillColor=none;align=left;html=1;whiteSpace=wrap;fontSize=16;align=left;verticalAlign=middle;spacing=4;fontSize=15;" value="Both reporting paths read the active profile in memory. An export is a separate file, not a profile save." vertex="1">
+          <mxGeometry height="26" width="1366" x="32" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="grades" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Grades: 2 or 9" vertex="1">
+          <mxGeometry height="48" width="220" x="253" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Deadlines: 7 or 10" vertex="1">
+          <mxGeometry height="48" width="220" x="958" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="gradeprep" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Read modules from&lt;br/&gt;the active profile" vertex="1">
+          <mxGeometry height="68" width="312" x="207" y="201" as="geometry" />
+        </mxCell>
+        <mxCell id="sort" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Collect unsubmitted assessments.&lt;br/&gt;Sort by due date, module code, then name" vertex="1">
+          <mxGeometry height="76" width="352" x="892" y="197" as="geometry" />
+        </mxCell>
+        <mxCell id="gradechoice" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Which grade&lt;br/&gt;option?" vertex="1">
+          <mxGeometry height="91" width="191" x="267.5" y="301.5" as="geometry" />
+        </mxCell>
+        <mxCell id="schedchoice" parent="1" style="rhombus;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Which deadline&lt;br/&gt;option?" vertex="1">
+          <mxGeometry height="91" width="203" x="966.5" y="301.5" as="geometry" />
+        </mxCell>
+        <mxCell id="showgrades" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show selected module,&lt;br/&gt;assessments and&lt;br/&gt;current weighted grade" vertex="1">
+          <mxGeometry height="76" width="260" x="50" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="gradecsv" parent="1" style="shape=document;boundedLbl=1;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Write all modules and grades to&lt;br&gt;exports&amp;lt;ID&amp;gt;-grades.csv" vertex="1">
+          <mxGeometry height="76" width="249" x="419.5" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="showduedates" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Display open deadlines&lt;br/&gt;(or a message if none)" vertex="1">
+          <mxGeometry height="76" width="269" x="751.5" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="deadcsv" parent="1" style="shape=document;boundedLbl=1;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Write &amp;lt;ID&amp;gt;-schedule.csv&lt;br&gt;under exports" vertex="1">
+          <mxGeometry height="76" width="252" x="1125" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="gradestatus" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show file path or error" vertex="1">
+          <mxGeometry height="66" width="248" x="420" y="577" as="geometry" />
+        </mxCell>
+        <mxCell id="deadstatus" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=18;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Show file path or error" vertex="1">
+          <mxGeometry height="66" width="249" x="1126.5" y="577" as="geometry" />
+        </mxCell>
+        <mxCell id="returngrades" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Return to active menu" vertex="1">
+          <mxGeometry height="52" width="228" x="249" y="704" as="geometry" />
+        </mxCell>
+        <mxCell id="returndates" parent="1" style="ellipse;html=1;whiteSpace=wrap;fontSize=16;align=center;verticalAlign=middle;spacing=4;" value="Return to active menu" vertex="1">
+          <mxGeometry height="52" width="228" x="954" y="704" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="grades" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gradeprep" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="gradeprep" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gradechoice" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="schedule" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sort" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="sort" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="schedchoice" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="gradechoice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="showgrades" value="2 View">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="gradechoice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="gradecsv" value="9 Export">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="544" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="schedchoice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="showduedates" value="7 List">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="886" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="schedchoice" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="deadcsv" value="10 Export">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1251" y="347" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="gradecsv" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="gradestatus" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="deadcsv" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="deadstatus" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="showgrades" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="returngrades" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="gradestatus" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="returngrades" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="544" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="showduedates" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="returndates" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="886" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="deadstatus" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="returndates" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1251" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

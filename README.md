@@ -33,6 +33,16 @@ In the terminal menu, create or load a student profile, then add modules and ass
 
 ![Student Planner UML class diagram](student-planner-uml-Class.drawio.png)
 
+### App flowcharts
+
+![1. Start and select a profile](student-planner-flowcharts-1.png)
+
+![2. Work in the active menu](student-planner-flowcharts-2.png)
+
+![3. Save, exit, and end of input](student-planner-flowcharts-3.png)
+
+![4. View and export planner data](student-planner-flowcharts-4.png)
+
 ## Original plan
 
 *General planner - Enter modules, assignments and deadlines. Calculate workload (include how long) and recommend which task to work on first.
