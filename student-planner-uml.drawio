@@ -1,0 +1,450 @@
+<mxfile host="Electron" compressed="false" pages="2">
+  <diagram id="class-tables" name="Class tables">
+    <mxGraphModel dx="1796" dy="1337" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1800" pageHeight="1970" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="classes-title" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#18374e;" value="Student Planner — UML class tables" vertex="1">
+          <mxGeometry height="38" width="1100" x="36" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="classes-subtitle" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#415567;whiteSpace=wrap;" value="Final merge-guide contract • − private • + public • trailing const = read-only member" vertex="1">
+          <mxGeometry height="26" width="1500" x="36" y="69" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="Dates" vertex="1">
+          <mxGeometry height="218" width="552" x="36" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-fields-0" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− int day, month, year" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-divider" parent="class-Dates" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-0" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ Dates(int day, int month, int year)" vertex="1">
+          <mxGeometry height="23" width="552" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-1" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ static is_valid_date(int, int, int) → bool" vertex="1">
+          <mxGeometry height="23" width="552" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-2" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getDay() / getMonth() / getYear() const → int" vertex="1">
+          <mxGeometry height="23" width="552" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-3" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ daysUntil(const Dates&amp;amp;) const → int" vertex="1">
+          <mxGeometry height="23" width="552" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-4" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ toIso() const → std::string" vertex="1">
+          <mxGeometry height="23" width="552" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-5" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ static fromIso(const std::string&amp;amp;) → std::optional&amp;lt;Dates&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="552" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Dates-ops-6" parent="class-Dates" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ static today() → Dates" vertex="1">
+          <mxGeometry height="23" width="552" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="Assessment" vertex="1">
+          <mxGeometry height="496" width="552" x="36" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-0" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::string name, description" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-1" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− AssessmentType type" vertex="1">
+          <mxGeometry height="23" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-2" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− double weight, estimatedHours, hoursDone" vertex="1">
+          <mxGeometry height="23" width="552" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-3" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::optional&amp;lt;double&amp;gt; mark" vertex="1">
+          <mxGeometry height="23" width="552" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-4" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− bool submitted" vertex="1">
+          <mxGeometry height="23" width="552" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-fields-5" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− Dates deadline" vertex="1">
+          <mxGeometry height="23" width="552" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-divider" parent="class-Assessment" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-0" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ Assessment(const std::string&amp;amp; name, AssessmentType, const std::string&amp;amp; description, double weight, const Dates&amp;amp;, double estimatedHours)" vertex="1">
+          <mxGeometry height="55" width="552" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-1" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getName() / getDescription() const → const std::string&amp;amp;" vertex="1">
+          <mxGeometry height="23" width="552" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-2" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getType() const → AssessmentType" vertex="1">
+          <mxGeometry height="23" width="552" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-3" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getDeadline() const → const Dates&amp;amp;" vertex="1">
+          <mxGeometry height="23" width="552" y="273" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-4" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getWeight() / getEstimatedHours() / getHoursDone() const → double" vertex="1">
+          <mxGeometry height="39" width="552" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-5" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getMark() const → std::optional&amp;lt;double&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="552" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-6" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getSubmitted() / isOutstanding() const → bool" vertex="1">
+          <mxGeometry height="23" width="552" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-7" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ setMark(double) / logHours(double) → bool" vertex="1">
+          <mxGeometry height="23" width="552" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-8" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ submit() → void" vertex="1">
+          <mxGeometry height="23" width="552" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-9" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ remainingHours() / contribution() const → double" vertex="1">
+          <mxGeometry height="23" width="552" y="427" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-10" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ remainingDays(const Dates&amp;amp;) const → int" vertex="1">
+          <mxGeometry height="23" width="552" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Assessment-ops-11" parent="class-Assessment" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ priority(const Dates&amp;amp;) const → double" vertex="1">
+          <mxGeometry height="23" width="552" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="Module" vertex="1">
+          <mxGeometry height="498" width="552" x="616" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-fields-0" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::string code, title" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-fields-1" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− int credits" vertex="1">
+          <mxGeometry height="23" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-fields-2" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− double targetGrade" vertex="1">
+          <mxGeometry height="23" width="552" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-fields-3" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::vector&amp;lt;Assessment&amp;gt; assessments" vertex="1">
+          <mxGeometry height="23" width="552" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-divider" parent="class-Module" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-0" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ Module(const std::string&amp;amp; code, const std::string&amp;amp; title, int credits, double targetGrade)" vertex="1">
+          <mxGeometry height="39" width="552" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-1" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getCode() / getTitle() const → const std::string&amp;amp;" vertex="1">
+          <mxGeometry height="23" width="552" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-2" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getCredits() const → int" vertex="1">
+          <mxGeometry height="23" width="552" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-3" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getTargetGrade() const → double" vertex="1">
+          <mxGeometry height="23" width="552" y="211" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-4" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getCount() const → std::size_t" vertex="1">
+          <mxGeometry height="23" width="552" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-5" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ assessmentAt(std::size_t) const → const Assessment*" vertex="1">
+          <mxGeometry height="23" width="552" y="257" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-6" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ addAssessment(Assessment, std::string&amp;amp; error) / removeAssessment(std::size_t) → bool" vertex="1">
+          <mxGeometry height="39" width="552" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-7" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ logHours(std::size_t, double) / recordMark(std::size_t, double) / submitAssessment(std::size_t) → bool" vertex="1">
+          <mxGeometry height="39" width="552" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-8" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ totalWeight() / gradedWeight() / earnedPoints() / remainingWeight() / remainingHours() const → double" vertex="1">
+          <mxGeometry height="39" width="552" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-9" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ currentGrade() const → std::optional&amp;lt;double&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="552" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-10" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ requiredGrade(double target) const → RequiredGrade" vertex="1">
+          <mxGeometry height="23" width="552" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Module-ops-11" parent="class-Module" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ requiredExamMark(std::size_t examIndex, double target, double otherUngradedAverage) const → std::optional&amp;lt;RequiredGrade&amp;gt;" vertex="1">
+          <mxGeometry height="55" width="552" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="Student" vertex="1">
+          <mxGeometry height="420" width="552" x="616" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-fields-0" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− const std::string studentID" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-fields-1" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::string name, course" vertex="1">
+          <mxGeometry height="23" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-fields-2" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− int academicYear" vertex="1">
+          <mxGeometry height="23" width="552" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-fields-3" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− double hoursAvailablePerDay" vertex="1">
+          <mxGeometry height="23" width="552" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-fields-4" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::vector&amp;lt;Module&amp;gt; modules" vertex="1">
+          <mxGeometry height="23" width="552" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-divider" parent="class-Student" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-0" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ Student(const std::string&amp;amp; id, const std::string&amp;amp; name, const std::string&amp;amp; course, int year, double dailyHours)" vertex="1">
+          <mxGeometry height="39" width="552" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-1" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getStudentID() / getName() / getCourse() const → const std::string&amp;amp;" vertex="1">
+          <mxGeometry height="39" width="552" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-2" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getAcademicYear() const → int" vertex="1">
+          <mxGeometry height="23" width="552" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-3" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getHoursAvailablePerDay() / remainingWorkload() const → double" vertex="1">
+          <mxGeometry height="39" width="552" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-4" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ getModuleCount() const → std::size_t" vertex="1">
+          <mxGeometry height="23" width="552" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-5" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ moduleAt(std::size_t) → Module*" vertex="1">
+          <mxGeometry height="23" width="552" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-6" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ moduleAt(std::size_t) const → const Module*" vertex="1">
+          <mxGeometry height="23" width="552" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-7" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ addModule(Module, std::string&amp;amp; error) / removeModule(std::size_t) → bool" vertex="1">
+          <mxGeometry height="39" width="552" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="class-Student-ops-8" parent="class-Student" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ overallAverage() const → std::optional&amp;lt;double&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="552" y="397" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="StudyPlanner" vertex="1">
+          <mxGeometry height="211" width="552" x="1196" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-fields-0" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− const Student&amp;amp; student" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-fields-1" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− Dates today" vertex="1">
+          <mxGeometry height="23" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-divider" parent="class-StudyPlanner" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-ops-0" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ StudyPlanner(const Student&amp;amp;, const Dates&amp;amp;)" vertex="1">
+          <mxGeometry height="23" width="552" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-ops-1" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ outstandingByDeadline() const → std::vector&amp;lt;AssessmentLocation&amp;gt;" vertex="1">
+          <mxGeometry height="39" width="552" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-ops-2" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ totalWorkload() const → double" vertex="1">
+          <mxGeometry height="23" width="552" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-ops-3" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ recommendNext() const → std::optional&amp;lt;AssessmentLocation&amp;gt;" vertex="1">
+          <mxGeometry height="23" width="552" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="class-StudyPlanner-ops-4" parent="class-StudyPlanner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ isOverloaded() const → bool" vertex="1">
+          <mxGeometry height="23" width="552" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="FileManager" vertex="1">
+          <mxGeometry height="181" width="552" x="1196" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-fields-0" parent="class-FileManager" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::filesystem::path root" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-divider" parent="class-FileManager" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-ops-0" parent="class-FileManager" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ explicit FileManager(std::filesystem::path root = &amp;quot;.&amp;quot;)" vertex="1">
+          <mxGeometry height="23" width="552" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-ops-1" parent="class-FileManager" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ createProfile(const Student&amp;amp;, std::string&amp;amp; error) const → bool" vertex="1">
+          <mxGeometry height="39" width="552" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-ops-2" parent="class-FileManager" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ saveProfile(const Student&amp;amp;, std::string&amp;amp; error) const → bool" vertex="1">
+          <mxGeometry height="23" width="552" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="class-FileManager-ops-3" parent="class-FileManager" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ loadProfile(const std::string&amp;amp; id, std::string&amp;amp; error) const → std::unique_ptr&amp;lt;Student&amp;gt;" vertex="1">
+          <mxGeometry height="39" width="552" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="UserInterface" vertex="1">
+          <mxGeometry height="195" width="552" x="1196" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-fields-0" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::istream&amp;amp; in" vertex="1">
+          <mxGeometry height="23" width="552" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-fields-1" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::ostream&amp;amp; out" vertex="1">
+          <mxGeometry height="23" width="552" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-fields-2" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− std::unique_ptr&amp;lt;Student&amp;gt; active" vertex="1">
+          <mxGeometry height="23" width="552" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-fields-3" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− FileManager files" vertex="1">
+          <mxGeometry height="23" width="552" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-fields-4" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="− bool dirty" vertex="1">
+          <mxGeometry height="23" width="552" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-divider" parent="class-UserInterface" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="552" y="141" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-ops-0" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ UserInterface(std::istream&amp;amp;, std::ostream&amp;amp;)" vertex="1">
+          <mxGeometry height="23" width="552" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="class-UserInterface-ops-1" parent="class-UserInterface" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ run() → int" vertex="1">
+          <mxGeometry height="23" width="552" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="supporting-heading" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=19;fontStyle=1;fontColor=#18374e;" value="Supporting types and helpers" vertex="1">
+          <mxGeometry height="30" width="650" x="36" y="1086" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontSize=14;" value="«enumeration»&lt;br&gt;&lt;b&gt;AssessmentType&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="324" x="36" y="1128" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-0" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Laboratory" vertex="1">
+          <mxGeometry height="25" width="324" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-1" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Assignment" vertex="1">
+          <mxGeometry height="25" width="324" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-2" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Project" vertex="1">
+          <mxGeometry height="25" width="324" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-3" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Examination" vertex="1">
+          <mxGeometry height="25" width="324" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-4" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Presentation" vertex="1">
+          <mxGeometry height="25" width="324" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="type-AssessmentType-member-5" parent="type-AssessmentType" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontFamily=monospace;fontSize=13;" value="Other" vertex="1">
+          <mxGeometry height="25" width="324" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="type-RequiredGrade" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fontSize=14;" value="«struct»&lt;br&gt;&lt;b&gt;RequiredGrade&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="324" x="384" y="1128" as="geometry" />
+        </mxCell>
+        <mxCell id="type-RequiredGrade-member-0" parent="type-RequiredGrade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ status: TargetStatus" vertex="1">
+          <mxGeometry height="25" width="324" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="type-RequiredGrade-member-1" parent="type-RequiredGrade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ ungradedWeight: double" vertex="1">
+          <mxGeometry height="25" width="324" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="type-RequiredGrade-member-2" parent="type-RequiredGrade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ unassignedWeight: double" vertex="1">
+          <mxGeometry height="25" width="324" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="type-RequiredGrade-member-3" parent="type-RequiredGrade" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=monospace;fontSize=13;" value="+ mark: std::optional&amp;lt;double&amp;gt;" vertex="1">
+          <mxGeometry height="25" width="324" y="115" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="relationships" name="Class relationships">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1580" pageHeight="540">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="relationships-title" value="Student Planner — UML relationships" style="text;html=0;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#18374e;" vertex="1" parent="1">
+          <mxGeometry x="36" y="22" width="1200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="relationships-legend" value="Filled diamond = composition (diamond at owner). Solid arrow = borrow. Dashed arrow = dependency. Multiplicity is shown at each end where applicable." style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#415567;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="36" y="65" width="1460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="UserInterface" value="UserInterface" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="265" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Student" value="Student" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="402" y="265" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Module" value="Module" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="722" y="265" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Assessment" value="Assessment" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="265" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Dates" value="Dates" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1362" y="265" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="FileManager" value="FileManager" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="402" y="120" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="StudyPlanner" value="StudyPlanner" style="shape=rectangle;rounded=0;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#18374e;strokeColor=#18374e;fontColor=#ffffff;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="402" y="440" width="168" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-student" value="active profile" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="UserInterface" target="Student">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ui-student-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ui-student">
+          <mxGeometry x="-0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-student-m1" value="0..1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ui-student">
+          <mxGeometry x="0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student-module" value="modules" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Student" target="Module">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="student-module-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="student-module">
+          <mxGeometry x="-0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="student-module-m1" value="0..*" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="student-module">
+          <mxGeometry x="0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="module-assessment" value="assessments" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Module" target="Assessment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="module-assessment-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="module-assessment">
+          <mxGeometry x="-0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="module-assessment-m1" value="0..*" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="module-assessment">
+          <mxGeometry x="0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assessment-date" value="deadline" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Assessment" target="Dates">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assessment-date-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="assessment-date">
+          <mxGeometry x="-0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assessment-date-m1" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="assessment-date">
+          <mxGeometry x="0.68" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-files" value="files" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=0.3;exitY=0;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="UserInterface" target="FileManager">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="92.4" y="145" />
+            </Array>
+            <mxPoint x="8" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ui-files-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ui-files">
+          <mxGeometry x="-0.83" y="-12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-files-m1" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="ui-files">
+          <mxGeometry x="0.8" y="-12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="files-student" value="creates / loads / saves" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=none;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="FileManager" target="Student">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-91" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ui-planner" value="constructs for a view" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=none;endArrow=open;endFill=0;dashed=1;exitX=0.3;exitY=1;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="UserInterface" target="StudyPlanner">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="92.4" y="465" />
+            </Array>
+            <mxPoint x="20" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="planner-student" value="borrows" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=none;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="StudyPlanner" target="Student">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-42" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="planner-student-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="planner-student">
+          <mxGeometry x="0.67" y="-12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="planner-date" value="snapshot by value" style="html=0;rounded=0;strokeColor=#415567;strokeWidth=1.5;fontColor=#172838;fontSize=13;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.5;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="StudyPlanner" target="Dates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1446" y="465" />
+            </Array>
+            <mxPoint x="0" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="planner-date-m0" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="planner-date">
+          <mxGeometry x="-0.92" y="-13" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="planner-date-m1" value="1" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="planner-date">
+          <mxGeometry x="0.91" y="-13" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
