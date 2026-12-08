@@ -1,10 +1,11 @@
 #ifndef MODULE_H
 #define MODULE_H
 
-using namespace std;
 #include <iostream>
 #include <string>
 #include "Assessment.h"
+
+using namespace std;
 
 enum class TargetStatus{
     InvalidTarget,
