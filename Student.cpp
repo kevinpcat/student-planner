@@ -67,7 +67,7 @@ bool student::add_module(Module* module)
     }
     
     for (size_t i = 0; i < moduleCount; i++){ // Check if the module already exists in the student's modules
-        if (modules[i]->get_Code() == module->get_Code()){ // Compare module codes to determine if they are the same
+        if (modules[i]->get_code() == module->get_code()){ // Compare module codes to determine if they are the same
                 cerr << "Module already exists."<< endl;
                 return false;
             }
@@ -88,7 +88,7 @@ bool student::remove_module(string Code)
 {
     for (size_t i = 0; i < moduleCount; i++) // Loop through the student's modules to find the module with the specified code
     {
-        if (modules[i]->get_Code() == Code) // Check if the module code matches the specified code
+        if (modules[i]->get_code() == Code) // Check if the module code matches the specified code
         {
             delete modules[i]; // Free the memory allocated for the module
             for (size_t j = i; j < moduleCount - 1; j++)
@@ -110,9 +110,9 @@ bool student::edit_module(string Code, string newTitle)// Function to edit a mod
 {
     for (size_t i = 0; i < moduleCount; i++) // Loop through the student's modules to find the module with the specified code
     {
-        if (modules[i]->get_Code() == Code) // Check if the module code matches the specified code
+        if (modules[i]->get_code() == Code) // Check if the module code matches the specified code
         {
-            modules[i]->set_Title(newTitle); // Update the module's title (set_Title function should be implemented in the Module class)
+            modules[i]->edit_details(Code, newTitle, modules[i]->get_credits()); // Update the module's title using the Module class's edit_details function
             return true;
         }
     }

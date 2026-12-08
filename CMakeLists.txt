@@ -13,5 +13,6 @@ add_executable(student_planner
         main.cpp
         Module.cpp
         Module.h
+        Student.cpp
         StudyPlanner.cpp
         StudyPlanner.h)

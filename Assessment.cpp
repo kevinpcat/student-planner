@@ -1,4 +1,6 @@
 #include "Assessment.h"
+#include <algorithm>
+#include <cmath>
 // Constructor
 Assessment::Assessment(const string& n, AssessmentType t, const string& d, double w, const Dates& dd, double eh){
     name = n;
@@ -11,13 +13,22 @@ Assessment::Assessment(const string& n, AssessmentType t, const string& d, doubl
 
 bool Assessment::set_mark(double m)
 {
+    if (!std::isfinite(m) || m < 0.0 || m > 100.0)
+    {
+        return false;
+    }
     mark = m;
     return true;
 }
 
 bool Assessment::log_hours(double logged_hours)
 {
-    return false;
+    if (submitted || !std::isfinite(logged_hours) || logged_hours < 0.0)
+    {
+        return false;
+    }
+    hours_done += logged_hours;
+    return true;
 }
 void Assessment::submit()
 {
@@ -26,17 +37,16 @@ void Assessment::submit()
 
 double Assessment::remaining_hours() const
 {
-    int remaining_hours = estimated_hours - hours_done;
-    return remaining_hours;
+    return submitted ? 0.0 : std::max(0.0, estimated_hours - hours_done);
 }
 
 double Assessment::contribution() const
 {
-    if (mark < 0)
+    if (!mark.has_value())
     {
         return 0;
     }
-    double contribution = (mark * weight) / 100.0;
+    double contribution = (*mark * weight) / 100.0;
     return contribution;
 }
 

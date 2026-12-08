@@ -4,8 +4,6 @@
 #include <string>
 #include <optional>
 #include "Dates.h"
-#ifndef ASSESSMENT_H
-#define ASSESSMENT_H
 
 using namespace std;
 
@@ -25,9 +23,11 @@ private:
     string name, description;
     AssessmentType type;
 
-    double weight, estimated_hours, hours_done, mark;
+    double weight, estimated_hours;
+    double hours_done = 0.0;
+    optional<double> mark;
 
-    bool submitted;
+    bool submitted = false;
 
     Dates deadline;
 public:

@@ -5,8 +5,6 @@ using namespace std;
 #include <iostream>
 #include <string>
 #include "Assessment.h"
-#ifndef MODULE_H
-#define MODULE_H
 
 enum class TargetStatus{
     InvalidTarget,
@@ -43,7 +41,7 @@ private:
     void edit_details(const string& c, const string& t, int cr);
     // changes module information
 
-    friend class Student; //allows student class to access module's private data
+    friend class student; //allows student class to access module's private data
 
 public:
    

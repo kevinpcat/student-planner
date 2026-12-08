@@ -11,7 +11,6 @@ class StudyPlanner
     private:
     
     Module* modules;
-    string modules;
     int count, capacity;
     Dates today; // date is a user-defined class type
     double hours_PerDay_Available;

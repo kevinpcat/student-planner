@@ -21,6 +21,7 @@ void Module::edit_details(const string &c, const string &t, int cr)
 } // edits current details
 
 Module::Module(const string &c, const string &t, int cr)
+    : assessments(new Assessment*[2]), count(0), capacity(2)
 {
     code = c;
     title = t;
@@ -75,6 +76,7 @@ bool Module::remove_assessment(size_t index)
     if(index >= count){ 
         return false;
     }
+    delete assessments[index];
     for (size_t i = index; i < count - 1; i++){
         assessments[i] = assessments[i + 1]; // copies first assessment to the next one
     } 
@@ -118,6 +120,7 @@ bool Module::submit_assessment(size_t index)
         return false;
     }
     assessments[index]->submit(); // submits specific assessment
+    return true;
 }
 
 double Module::graded_weight() const
