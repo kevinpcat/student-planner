@@ -1,16 +1,34 @@
 #ifndef FILEMANAGER_H
 #define FILEMANAGER_H
-#include <string>
-#include <fstream>
+
 #include "Student.h"
-using namespace std;
+#include <filesystem>
+#include <memory>
+#include <string>
+#include <vector>
+
+struct DeadlineItem
+{
+    const Module* module;
+    const Assessment* assessment;
+};
 
 class FileManager
 {
-    public:
-        static bool save_Student_To_File(const student& s, const string& filename);
-        static bool load_Student_From_File(student& s, const string& filename);
+private:
+    std::filesystem::path root;
+    bool validId(const std::string& id) const;
+
+public:
+    explicit FileManager(std::filesystem::path root = ".");
+
+    std::vector<std::string> findProfiles(std::string& error) const;
+    bool createProfile(student& profile, std::string& error) const;
+    bool saveProfile(student& profile, std::string& error) const;
+    std::unique_ptr<student> loadProfile(const std::string& id, std::string& error) const;
+    bool exportGrades(student& profile, std::string& path, std::string& error) const;
+    bool exportSchedule(const student& profile, const std::vector<DeadlineItem>& items,
+                        std::string& path, std::string& error) const;
 };
 
-
-#endif 
+#endif

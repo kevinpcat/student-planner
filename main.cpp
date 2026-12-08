@@ -1,4 +1,4 @@
-#include "Student.h"
+#include "FileManager.h"
 
 #include <iostream>
 #include <vector>
@@ -56,21 +56,21 @@ bool readDeadline(Dates& deadline)
     return false;
 }
 
-void addModule(student& profile)
+bool addModule(student& profile)
 {
     std::string code, title;
     int credits;
     if (!readText("Module code: ", code) ||
         !readText("Module title: ", title) ||
         !readNumber("Credits: ", 1, std::numeric_limits<int>::max(), credits))
-        return;
+        return false;
 
     auto module = std::make_unique<Module>(code, title, credits);
-    if (profile.add_module(module.get()))
-    {
-        module.release();
-        std::cout << "Module added.\n";
-    }
+    if (!profile.add_module(module.get()))
+        return false;
+    module.release();
+    std::cout << "Module added.\n";
+    return true;
 }
 
 Module* chooseModule(student& profile)
@@ -94,7 +94,7 @@ Module* chooseModule(student& profile)
     return profile.module_at(choice - 1);
 }
 
-void addAssessment(Module& module)
+bool addAssessment(Module& module)
 {
     std::string name;
     int type;
@@ -104,7 +104,7 @@ void addAssessment(Module& module)
         !readNumber("Type (1 Class assessment, 2 Project, 3 Exam, 4 Homework, "
                     "5 Presentation, 6 Other): ", 1, 6, type) ||
         !readNumber("Weight (%): ", 0.0, 100.0, weight))
-        return;
+        return false;
 
     double totalWeight = weight;
     for (std::size_t i = 0; i < module.get_count(); ++i)
@@ -112,12 +112,12 @@ void addAssessment(Module& module)
     if (totalWeight > 100.0 + 1e-9)
     {
         std::cout << "Assessment weights cannot total more than 100%.\n";
-        return;
+        return false;
     }
 
     if (!readDeadline(deadline) ||
         !readNumber("Estimated hours: ", 0.0, std::numeric_limits<double>::max(), hours))
-        return;
+        return false;
 
     auto assessment = std::make_unique<Assessment>(name, static_cast<AssessmentType>(type - 1),
                                                    "", weight, deadline, hours);
@@ -126,21 +126,14 @@ void addAssessment(Module& module)
     {
         assessment.release();
         std::cout << "Assessment added.\n";
+        return true;
     }
-    else
-    {
-        std::cout << error << '\n';
-    }
+    std::cout << error << '\n';
+    return false;
 }
 
-void showDeadlines(student& profile)
+std::vector<DeadlineItem> sortedDeadlines(student& profile)
 {
-    struct DeadlineItem
-    {
-        std::string moduleCode;
-        const Assessment* assessment;
-    };
-
     std::vector<DeadlineItem> items;
     for (std::size_t moduleIndex = 0; moduleIndex < profile.get_moduleCount(); ++moduleIndex)
     {
@@ -149,7 +142,7 @@ void showDeadlines(student& profile)
         {
             const Assessment* assessment = module->assessment_at(assessmentIndex);
             if (!assessment->get_submitted())
-                items.push_back({module->get_code(), assessment});
+                items.push_back({module, assessment});
         }
     }
 
@@ -163,8 +156,8 @@ void showDeadlines(student& profile)
             return dateA.getDue_Month() < dateB.getDue_Month();
         if (dateA.getDue_Day() != dateB.getDue_Day())
             return dateA.getDue_Day() < dateB.getDue_Day();
-        if (a.moduleCode != b.moduleCode)
-            return a.moduleCode < b.moduleCode;
+        if (a.module->get_code() != b.module->get_code())
+            return a.module->get_code() < b.module->get_code();
         return a.assessment->get_name() < b.assessment->get_name();
     };
 
@@ -179,6 +172,12 @@ void showDeadlines(student& profile)
         }
         items[position] = item;
     }
+    return items;
+}
+
+void showDeadlines(student& profile)
+{
+    const auto items = sortedDeadlines(profile);
 
     if (items.empty())
     {
@@ -190,7 +189,7 @@ void showDeadlines(student& profile)
     for (const DeadlineItem& item : items)
     {
         const Dates& date = item.assessment->get_deadline();
-        std::cout << item.moduleCode << " - " << item.assessment->get_name()
+        std::cout << item.module->get_code() << " - " << item.assessment->get_name()
                   << " | due " << date.getDue_Day() << '/' << date.getDue_Month()
                   << '/' << date.getDue_Year() << '\n';
     }
@@ -225,59 +224,148 @@ void showModule(Module& module)
     }
 }
 
-void updateAssessment(Module& module, int action)
+bool updateAssessment(Module& module, int action)
 {
     showModule(module);
     if (module.get_count() == 0)
-        return;
+        return false;
 
     std::size_t choice;
     if (!readNumber("Assessment (0 to go back): ", std::size_t{0}, module.get_count(), choice) ||
         choice == 0)
-        return;
+        return false;
 
     const std::size_t index = choice - 1;
     double value;
     if (action == 4 && readNumber("Hours to log: ", 0.0, std::numeric_limits<double>::max(), value))
     {
-        if (module.log_hours(index, value))
-            std::cout << "Hours logged.\n";
-        else
-            std::cout << "Cannot log hours on a submitted assessment.\n";
+        if (!module.log_hours(index, value))
+        {
+            std::cout << "Cannot log those hours.\n";
+            return false;
+        }
+        std::cout << "Hours logged.\n";
+        return true;
     }
-    else if (action == 5 && module.submit_assessment(index))
+    if (action == 5 && module.submit_assessment(index))
+    {
         std::cout << "Assessment submitted.\n";
-    else if (action == 6 && readNumber("Mark (%): ", 0.0, 100.0, value) &&
-             module.record_mark(index, value))
+        return true;
+    }
+    if (action == 6 && readNumber("Mark (%): ", 0.0, 100.0, value) &&
+        module.record_mark(index, value))
+    {
         std::cout << "Mark recorded.\n";
+        return true;
+    }
+    return false;
+}
+
+std::unique_ptr<student> chooseProfile(const FileManager& files)
+{
+    while (std::cin)
+    {
+        std::cout << "\n1 Create profile\n2 Load profile\n0 Exit\n";
+        int choice;
+        if (!readNumber("Choice: ", 0, 2, choice) || choice == 0)
+            break;
+
+        std::string error, id;
+        if (choice == 2)
+        {
+            const auto profiles = files.findProfiles(error);
+            if (!error.empty())
+                std::cout << error << '\n';
+            else if (profiles.empty())
+                std::cout << "No saved profiles.\n";
+            if (profiles.empty())
+                continue;
+            for (const auto& savedId : profiles)
+                std::cout << savedId << '\n';
+        }
+        if (!readText("Student ID: ", id))
+            break;
+        for (char& letter : id)
+            if (letter >= 'a' && letter <= 'z')
+                letter = static_cast<char>(letter - 'a' + 'A');
+        if (choice == 2)
+        {
+            auto profile = files.loadProfile(id, error);
+            if (profile)
+                return profile;
+        }
+        else
+        {
+            std::string name, course;
+            float hours;
+            if (!readText("Name: ", name) || !readText("Course: ", course) ||
+                !readNumber("Hours available per day: ", 0.0f, 24.0f, hours))
+                break;
+            auto profile = std::make_unique<student>(id, name, course, hours);
+            if (files.createProfile(*profile, error))
+                return profile;
+        }
+        std::cout << error << '\n';
+    }
+    return nullptr;
 }
 
 }
 
 int main()
 {
-    student profile;
-    std::cout << "Student Planner\nChanges are not saved when you exit.\n";
+    FileManager files;
+    std::cout << "Student Planner\n";
+    auto active = chooseProfile(files);
+    if (!active)
+        return 0;
+    student& profile = *active;
+    std::cout << "Active profile: " << profile.get_studentID() << '\n';
+    bool dirty = false;
     while (std::cin)
     {
         std::cout << "\n1 Add module\n2 View module and grades\n3 Add assessment\n"
-                     "4 Log hours\n5 Submit assessment\n6 Record mark\n7 List deadlines\n0 Exit\n";
+                     "4 Log hours\n5 Submit assessment\n6 Record mark\n7 List deadlines\n"
+                     "8 Save\n9 Export grades\n10 Export schedule\n0 Save and exit\n";
         int choice;
-        if (!readNumber("Choice: ", 0, 7, choice) || choice == 0)
+        if (!readNumber("Choice: ", 0, 10, choice))
             break;
-        if (choice == 1)
-            addModule(profile);
+        bool changed = false;
+        std::string error, path;
+        if (choice == 0 || choice == 8)
+        {
+            if (!files.saveProfile(profile, error))
+                std::cout << error << '\n';
+            else
+            {
+                dirty = false;
+                std::cout << "Profile saved.\n";
+                if (choice == 0)
+                    return 0;
+            }
+        }
+        else if (choice == 1)
+            changed = addModule(profile);
         else if (choice == 7)
             showDeadlines(profile);
+        else if (choice == 9 || choice == 10)
+        {
+            bool exported = choice == 9 ? files.exportGrades(profile, path, error)
+                : files.exportSchedule(profile, sortedDeadlines(profile), path, error);
+            std::cout << (exported ? "Exported to " + path : error) << '\n';
+        }
         else if (Module* module = chooseModule(profile))
         {
             if (choice == 2)
                 showModule(*module);
             else if (choice == 3)
-                addAssessment(*module);
+                changed = addAssessment(*module);
             else
-                updateAssessment(*module, choice);
+                changed = updateAssessment(*module, choice);
         }
+        dirty = dirty || changed;
     }
-    return 0;
+    if (dirty)
+        std::cerr << "Input ended with unsaved changes.\n";
+    return dirty ? 1 : 0;
 }

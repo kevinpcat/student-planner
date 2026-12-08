@@ -23,7 +23,8 @@ bool Assessment::set_mark(double m)
 
 bool Assessment::log_hours(double logged_hours)
 {
-    if (submitted || !std::isfinite(logged_hours) || logged_hours < 0.0)
+    if (submitted || !std::isfinite(logged_hours) || logged_hours < 0.0 ||
+        !std::isfinite(hours_done + logged_hours))
     {
         return false;
     }

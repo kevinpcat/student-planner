@@ -46,15 +46,15 @@ private:
 public:
    
     Module(const string& code, const string& title, int credits); // Parameterised constructor
-    ~Module(); // Constructor 
+    ~Module(); // Constructor
     Module(); // Destructor
 
     // Getters
-    const string& get_code(){return code;}
-    const string& get_title(){return title;}
-    int get_credits(){return credits;}
-    size_t get_count(){return count;} // number of modules itself
-    const Assessment* assessment_at(size_t index) const; 
+    const string& get_code() const {return code;}
+    const string& get_title() const {return title;}
+    int get_credits() const {return credits;}
+    size_t get_count() const {return count;} // number of modules itself
+    const Assessment* assessment_at(size_t index) const;
     // gets an assessment at position, e.g. assessmentAt(0) returns the first assessment
 
     // Assessment management

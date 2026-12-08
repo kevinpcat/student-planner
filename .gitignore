@@ -22,3 +22,7 @@
 *.code-workspace
 .DS_Store
 /.idea
+
+# Local profiles and exports
+/data/students/
+/exports/

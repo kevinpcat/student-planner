@@ -10,6 +10,7 @@ add_executable(student_planner
         Assessment.h
         Dates.cpp
         Dates.h
+        FileManager.cpp
         main.cpp
         Module.cpp
         Module.h
