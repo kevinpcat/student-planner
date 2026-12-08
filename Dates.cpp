@@ -2,63 +2,74 @@
 #include <ctime>
 
 Dates::Dates(){
-day = 0;
-month = 0;
-year = 0;
-due_day = 0;
-due_month = 0;
-due_year = 0;
-set_current_date();
+    day = 0;
+    month = 0;
+    year = 0;
+    due_day = 0;
+    due_month = 0;
+    due_year = 0;
+
+    set_current_date();
 }
+
 Dates::Dates(int dday, int dmonth, int dyear)
 {
-day = 0;
-month = 0;
-year = 0;
-due_day = 0;
-due_month = 0;
-due_year = 0;
-set_due_date(dday, dmonth, dyear);
-set_current_date(); // todays date is set as the default date when the object is created
+    day = 0;
+    month = 0;
+    year = 0;
+    due_day = 0;
+    due_month = 0;
+    due_year = 0;
+
+    set_due_date(dday, dmonth, dyear);
+    set_current_date(); // todays date is set as the default date when the object is created
 }
+
 //setters
 void Dates::set_current_date() // using the 'ctime' library to get the current date from the computer
 {
-time_t now = time(nullptr);
-tm* local_time = localtime(&now);
-if (local_time != nullptr) {
-day = local_time->tm_mday;
-month = local_time->tm_mon + 1; // tm_mon is zero-based
-year = local_time->tm_year + 1900; // tm_year is years since 1900
+    time_t now = time(nullptr);
+    tm* local_time = localtime(&now);
+    
+    if (local_time != nullptr) {
+        day = local_time->tm_mday;
+        month = local_time->tm_mon + 1; // tm_mon is zero-based
+        year = local_time->tm_year + 1900; // tm_year is years since 1900
+    }
 }
-}
+
+
 
 bool Dates::set_date(int d, int m, int y)
 {
-if (is_valid_date(d, m, y)) {
-day = d;
-month = m;
-year = y;
-return true;
+    if (is_valid_date(d, m, y)) {
+        day = d;
+        month = m;
+        year = y;
+        return true;
+    }
+    else {
+        cerr << "INVALID ENTRY: Please enter a valid date." << endl;
+        return false;
+    }
+    
 }
-else {
-cerr << "INVALID ENTRY: Please enter a valid date." << endl;
-return false;
-}
-}
+
 bool Dates::set_due_date(int dday, int dmonth, int dyear)
 {
-if (is_valid_date(dday, dmonth, dyear)) {
-due_day = dday;
-due_month = dmonth;
-due_year = dyear;
-return true;
+    if (is_valid_date(dday, dmonth, dyear)) {
+        due_day = dday;
+        due_month = dmonth;
+        due_year = dyear;
+        return true;
+    }
+    else {
+        cerr << "INVALID ENTRY: Please enter a valid due date." << endl;
+        return false;
+    }
+    
 }
-else {
-cerr << "INVALID ENTRY: Please enter a valid due date." << endl;
-return false;
-}
-}
+
 // Getters
 int Dates::getDay(){
 return day;
