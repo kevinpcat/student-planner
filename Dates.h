@@ -39,9 +39,9 @@ class Dates
         int getMonth();
         int getYear();
 
-        int getDue_Day();
-        int getDue_Month();
-        int getDue_Year();
+        int getDue_Day() const;
+        int getDue_Month() const;
+        int getDue_Year() const;
         
 };
 

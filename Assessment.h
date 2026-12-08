@@ -40,18 +40,18 @@ public:
     bool log_hours(double logged_hours);
 
     // Getters
-    const string& get_name(){return name;}
+    const string& get_name() const {return name;}
     const string& get_description(){return description;}
     AssessmentType get_type(){return type;}
-    const Dates& get_deadline(){return deadline;}
+    const Dates& get_deadline() const {return deadline;}
 
-    double get_weight(){return weight;}
+    double get_weight() const {return weight;}
     double get_estimated_hours(){return estimated_hours;}
     double get_hour_done(){return hours_done;}
 
-    optional<double> getMark(){return mark;}
+    optional<double> getMark() const {return mark;}
 
-    bool get_submitted(){return submitted;}
+    bool get_submitted() const {return submitted;}
     bool is_outstanding(){return !submitted;}
     // Other functions
     void submit();

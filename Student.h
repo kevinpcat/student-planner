@@ -36,6 +36,7 @@ class student
         float get_hours_Available_per_day(){return hours_Available_per_day;}
         size_t get_moduleCount(){return moduleCount;}
         size_t get_moduleCapacity(){return moduleCapacity;}
+        Module* module_at(std::size_t index) { return index < moduleCount ? modules[index] : nullptr; }
 
         void edit_profile(string n, string crs, float hours);
         bool add_module(Module* module);

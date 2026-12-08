@@ -69,13 +69,13 @@ return month;
 int Dates::getYear(){
 return year;
 }
-int Dates::getDue_Day(){
+int Dates::getDue_Day() const {
 return due_day;
 }
-int Dates::getDue_Month(){
+int Dates::getDue_Month() const {
 return due_month;
 }
-int Dates::getDue_Year(){
+int Dates::getDue_Year() const {
 return due_year;
 }
 /*void Dates::printduedate(){
