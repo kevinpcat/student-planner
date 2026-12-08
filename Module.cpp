@@ -139,30 +139,60 @@ double Module::graded_weight() const
 
 double Module::earned_points() const
 {
-    return 0.0;
+    double total = 0;
+
+    for (size_t i = 0; i < count; i++)
+    {
+        total += assessments[i]->contribution();
+    }
+    return total;
 }
 
 double Module::remaining_weight() const
 {
-    return 0.0;
+    double g_weight = 100 - graded_weight();
+    return g_weight;
 }
 
 double Module::remaining_hours() const
 {
-    return 0.0;
+    double total = 0;
+    for (size_t i = 0; i < count; i++)
+    {
+        total += assessments[i]->remaining_hours();
+    }
+    return total;
 }
 
 optional<double> Module::current_grade() const
 {
-    return optional<double>();
+    if (graded_weight() == 0)
+    {
+        return {};
+    }
+    double c_grade = (earned_points() / graded_weight()) * 100;
+    return c_grade;
 }
 
 RequiredGrade Module::required_grade(double target) const
 {
-    return RequiredGrade();
-}
+    RequiredGrade result;
+
+    result.status = TargetStatus::Required;
+    result.ungraded_weight = remaining_weight();
+    result.unassigned_weight = 0;
+    result.mark = target;
+
+    return result;
+} /* users target, ungraded weight is how much left of module to be grade,
+ and result mark is how much uneed to get*/
 
 optional<RequiredGrade> Module::required_exam_mark(size_t examIndex, double target, double otherUngradedAverage) const
 {
-    return optional<RequiredGrade>();
+    if (examIndex >= count)
+    {
+        return nullopt;
+    }
+
+    return required_grade(target);
 }

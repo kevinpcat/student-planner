@@ -76,11 +76,7 @@ public:
     optional<double> current_grade() const; // optional<double> instead of double because a mark might not be there yet.
 
     RequiredGrade required_grade(double target) const;
-
-    optional<RequiredGrade> required_exam_mark(
-        size_t examIndex,
-        double target,
-        double otherUngradedAverage) const;
+    optional<RequiredGrade> required_exam_mark(size_t examIndex, double target, double otherUngradedAverage) const;
 
     // Disables copying
     Module(const Module&) = delete;
